@@ -1,0 +1,47 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    perspective: 300px;
+}
+.parent {
+    width: 200px;
+    height: 200px;
+    margin: 100px auto;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: 1s;
+}
+.parent:hover {
+    transform: rotateY(180deg);
+}
+.parent::before,
+.parent::after {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bolder;
+    font-size: 1.5rem;
+    backface-visibility: hidden;
+}
+.parent::after {
+    content: "This is the card Details";
+    background-color: #5fb8ee;
+    transform: rotateY(180deg);
+    text-align: center;
+}
+.parent::before {
+    content: "Card";
+    background-color: #ea2264;
+}
+
